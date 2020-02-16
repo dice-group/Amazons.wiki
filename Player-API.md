@@ -1,5 +1,14 @@
 This page describes the API a player web service should implement to be able to play on the server.
 
+* [Overview](#Overview)
+* [Messages](#Messages)
+   * [General Objects](#General-Objects)
+      * [Board](#Board)
+      * [Turn](#Turn)
+   * [Game Start Messages](#Game-Start-Message)
+   * [Turn Message](#Turn-Message)
+   * [End Message](#End-Message)
+
 # Overview
 
 The player is expected to be a web service. The server will communicate via HTTP POST requests with the player services that take part in a game. The workflow of a game works as follows:
@@ -7,11 +16,11 @@ The player is expected to be a web service. The server will communicate via HTTP
 1. The user defines a game on the server including 
    * The URLs of both player services
    * The size and design of the game board
-2. The server sends start messages to the players and waits for both services to answer.
-3. The server sends a turn request to the players alternately.
+2. The server sends [start messages](#Game-Start-Message) to the players and waits for both services to answer.
+3. The server sends a [turn request](#Turn-Message) to the players alternately.
 4. The server checks the turn. If the turn is valid, it is executed.
 5. The server checks whether the next player can make a valid move. If that is the case, jump back to 3.
-6. The server sends an end message to both players.
+6. The server sends an [end message](#End-Message) to both players.
 
 # Messages
 
