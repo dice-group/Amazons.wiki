@@ -1,4 +1,4 @@
 Welcome to the Amazons Game wiki!
 
-* [UI API](UI-API)
+* [REST API](REST-API)
 * [Player API](Player-API)
