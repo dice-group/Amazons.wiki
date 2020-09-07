@@ -85,17 +85,17 @@ A player's turn comprises the move of an amazon and the target of its shot. The 
 {
   "move" : {
     "start" : {
-      "row" : 2,
-      "column" : 5
+      "row" : 5,
+      "column" : 2
     },
     "end" : {
-	  "row" : 1,
-	  "column" : 4
+	  "row" : 4,
+	  "column" : 1
     }
   },
   "shot" : {
-    "row" : 0,
-    "column" : 3
+    "row" : 3,
+    "column" : 0
   }
 }
 ```
@@ -183,17 +183,17 @@ The turn message informs the player about the current state of the game and asks
   "enemyTurn" : {
     "move" : {
       "start" : {
-        "row" : 2,
-        "column" : 5
+        "row" : 5,
+        "column" : 2
       },
       "end" : {
-        "row" : 1,
-        "column" : 4
+        "row" : 4,
+        "column" : 1
       }
     },
     "shot" : {
-      "row" : 0,
-      "column" : 3
+      "row" : 3,
+      "column" : 0
     }
   }
 }
@@ -208,17 +208,17 @@ The player is expected to answer with a turn. Note that the turn has to be valid
   "turn" : {
     "move" : {
       "start" : {
-        "row" : 0,
-        "column" : 2
+        "row" : 2,
+        "column" : 0
       },
       "end" : {
-        "row" : 1,
-        "column" : 3
+        "row" : 3,
+        "column" : 1
       }
     },
     "shot" : {
-      "row" : 4,
-      "column" : 2
+      "row" : 2,
+      "column" : 4
     }
   }
 }
