@@ -36,26 +36,26 @@ The game board and its state is serialized in a JSON object.
 
 | Element | Type | Description |
 |---|---|---|
-| `gameSizeX` | `int` | The number of squares in the X-axis. |
-| `gameSizeY` | `int` | The number of squares in the Y-axis. |
+| `gameSizeRows` | `int` | The number of rows. |
+| `gameSizeColumns` | `int` | The number of columns. |
 | `squares` | `array` | A 2-dimensional array of int values representing the status of the board. |
 
 ```json
 "board" : {
-  "gameSizeX" : 6,
-  "gameSizeY" : 6,
+  "gameSizeRows" : 6,
+  "gameSizeColumns" : 6,
   "squares" : [
     [ -1, -1, -1, -1, -1, -1],
     [ -1, -1, -1, -1, -1, -1],
-    [ 0, -1, -1, -1, -1, 0],
-    [ -2, -1, -1, -1, -2, 1],
-    [ -1, 1, -1, -1, -1, -1],
+    [  0, -1, -1, -1, -1,  0],
+    [ -2, -1, -1, -1, -2,  1],
+    [ -1,  1, -1, -1, -1, -1],
     [ -1, -1, -1, -1, -1, -1],
   ]
 }
 ```
 
-It should be noted that the two dimensional array has the y-axis in its first and the x-axis in its second dimension. This means that it should be accessed by something like `squares[y][x]`.
+It should be noted that the two dimensional array has the row ID in its first and the column ID in its second dimension. This means that it should be accessed by something like `squares[row][column]`.
 
 | Square value | Meaning |
 |---|---|
@@ -72,30 +72,30 @@ A player's turn comprises the move of an amazon and the target of its shot. The 
 |---|---|---|
 | `move` | `object` | The move of the amazon. |
 | `move.start` | `object` | The move's start position. |
-| `move.start.x` | `int` | The x coordinate of the start position. |
-| `move.start.y` | `int` | The y coordinate of the start position. |
+| `move.start.row` | `int` | The row coordinate of the start position. |
+| `move.start.column` | `int` | The column coordinate of the start position. |
 | `move.end` | `object` | The move's end position. |
-| `move.end.x` | `int` | The x coordinate of the start position. |
-| `move.end.y` | `int` | The y coordinate of the start position. |
+| `move.end.row` | `int` | The row coordinate of the start position. |
+| `move.end.column` | `int` | The column coordinate of the start position. |
 | `shot` | `object` | The shot of the amazon. |
-| `shot.x` | `int` | The x coordinate of the shot's target position. |
-| `shot.y` | `int` | The y coordinate of the shot's target position. |
+| `shot.row` | `int` | The row coordinate of the shot's target position. |
+| `shot.column` | `int` | The column coordinate of the shot's target position. |
 
 ```json
 {
   "move" : {
     "start" : {
-      "x" : 2,
-      "y" : 5
+      "row" : 2,
+      "column" : 5
     },
     "end" : {
-	  "x" : 1,
-	  "y" : 4
+	  "row" : 1,
+	  "column" : 4
     }
   },
   "shot" : {
-    "x" : 0,
-    "y" : 3
+    "row" : 0,
+    "column" : 3
   }
 }
 ```
@@ -124,15 +124,15 @@ JSON string for an example message:
   "playerId" : 0,
   "maxTurnTime" : 60000,
   "board" : {
-    "gameSizeX" : 6,
-    "gameSizeY" : 6,
+    "gameSizeRows" : 6,
+    "gameSizeColumns" : 6,
     "squares" : [
-      [ -1, -1, -1, 0, -1, -1],
+      [ -1, -1, -1,  0, -1, -1],
       [ -1, -1, -1, -1, -1, -1],
-      [ 0, -1, -1, -1, -1, -1],
-      [ -1, -1, -1, -1, -1, 1],
+      [  0, -1, -1, -1, -1, -1],
+      [ -1, -1, -1, -1, -1,  1],
       [ -1, -1, -1, -1, -1, -1],
-      [ -1, -1, 1, -1, -1, -1],
+      [ -1, -1,  1, -1, -1, -1],
     ]
   }
 }
@@ -169,31 +169,31 @@ The turn message informs the player about the current state of the game and asks
   "turnId" : 2,
   "playerId" : 0,
   "board" : {
-    "gameSizeX" : 6,
-    "gameSizeY" : 6,
+    "gameSizeRows" : 6,
+    "gameSizeColumns" : 6,
     "squares" : [
       [ -1, -1, -1, -1, -1, -1],
       [ -1, -1, -1, -1, -1, -1],
-      [ 0, -1, -1, -1, -1, 0],
-      [ -2, -1, -1, -1, -2, 1],
-      [ -1, 1, -1, -1, -1, -1],
+      [  0, -1, -1, -1, -1,  0],
+      [ -2, -1, -1, -1, -2,  1],
+      [ -1,  1, -1, -1, -1, -1],
       [ -1, -1, -1, -1, -1, -1],
     ]
   },
   "enemyTurn" : {
     "move" : {
       "start" : {
-        "x" : 2,
-        "y" : 5
+        "row" : 2,
+        "column" : 5
       },
       "end" : {
-        "x" : 1,
-        "y" : 4
+        "row" : 1,
+        "column" : 4
       }
     },
     "shot" : {
-      "x" : 0,
-      "y" : 3
+      "row" : 0,
+      "column" : 3
     }
   }
 }
@@ -208,17 +208,17 @@ The player is expected to answer with a turn. Note that the turn has to be valid
   "turn" : {
     "move" : {
       "start" : {
-        "x" : 0,
-        "y" : 2
+        "row" : 0,
+        "column" : 2
       },
       "end" : {
-        "x" : 1,
-        "y" : 3
+        "row" : 1,
+        "column" : 3
       }
     },
     "shot" : {
-      "x" : 4,
-      "y" : 2
+      "row" : 4,
+      "column" : 2
     }
   }
 }
