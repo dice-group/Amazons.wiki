@@ -1,5 +1,29 @@
 The game server implements a REST API as described in the following.
 
+### General Objects
+
+### Player
+
+| Element | Type | Description |
+|---|---|---|
+| `playerId` | int | The player id (optional) |
+| `name` | string | The name of the player |
+| `url` | string | The url of the player's web service |
+
+### Game
+
+The game and its state is serialized in a JSON object.
+
+| Element | Type | Description |
+|---|---|---|
+| `gameId` | int | the game id|
+| `players` | `array` | The list of players |
+| `start message` | start message | The start message including the configuration |
+| `turns` | `array` | The history of turns |
+| `winningPlayer` | int | The current status of the game |
+
+TODO: define winningPlayer in more detail
+
 ### GET `/games`
 
 
@@ -13,14 +37,14 @@ No parameters
 {
   "games" : [
     {
-      "id" : 999,
+      "gameId" : 999,
       "players" : [
         {
-          "id" : 0,
+          "playerId" : 0,
           "name" : "Example player 1"
         }, 
         {
-          "id" : 1,
+          "playerId" : 1,
           "name" : "Example player 2"
         }
       ],
@@ -72,14 +96,14 @@ No parameters
 ```json
 {
   "game" : {
-    "id" : 123,
+    "gameId" : 123,
     "players" : [
       {
-        "id" : 0,
+        "playerId" : 0,
         "name" : "Example player 1"
       }, 
       {
-        "id" : 1,
+        "palyerId" : 1,
         "name" : "Example player 2"
       }
     ]
@@ -101,14 +125,14 @@ No parameters
 ```json
 {
   "game" : {
-    "id" : 123,
+    "gameId" : 123,
     "players" : [
       {
-        "id" : 0,
+        "playerId" : 0,
         "name" : "Example player 1"
       }, 
       {
-        "id" : 1,
+        "playerId" : 1,
         "name" : "Example player 2"
       }
     ],
