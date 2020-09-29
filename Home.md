@@ -1,4 +1,4 @@
 Welcome to the Amazons Game wiki!
 
-* [REST API](REST-API)
 * [Player API](Player-API)
+* [Game Server API](Game-Server-API)
