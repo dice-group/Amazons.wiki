@@ -1,3 +1,5 @@
+The game server implements a REST API as described in the following.
+
 ### `/overview`
 
 
