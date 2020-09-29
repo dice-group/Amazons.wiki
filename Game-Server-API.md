@@ -119,3 +119,14 @@ No parameters
   }
 }
 ```
+
+### DELETE `/game`
+#### Request
+
+| Parameter | Type | Description |
+|---|---|---|
+| `token`  | hex   | authentication token |
+| `gameId` | `int` | The ID of the game.  |
+
+#### Response
+A simple HTTP 200 is sufficient.
