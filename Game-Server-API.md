@@ -29,13 +29,40 @@ No parameters
 }
 ```
 
-### `/new`
+### POST `/game`
 
 #### Request
 
-_TODO: add parameters for creating a new game_
+"game" : {
+  "players" : [
+    {
+      "name" : "Example player 1",
+      "url"  : "https://www.example.com/v1/player?token=034128a523e3c10e678dd88ec33bdf5c"
+    }, 
+    {
+      "name" : "Example player 2",
+      "ulrl" : "https://www.example.com/v1/player?token=1d3b19db2e913abc003b7bd7e27fd9e7"
+    }
+  ]
+}
 
 #### Response
+
+"game" : {
+  "id" : 123,
+  "players" : [
+     {
+        "id" : 0,
+        "name" : "Example player 1"
+      }, 
+      {
+        "id" : 1,
+        "name" : "Example player 2"
+      }
+    ]
+ }
+
+
 
 ### `/game`
 
