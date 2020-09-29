@@ -1,6 +1,6 @@
 The game server implements a REST API as described in the following.
 
-### `/games`
+### GET `/games`
 
 
 #### Request
@@ -33,6 +33,7 @@ No parameters
 
 #### Request
 
+```json
 "game" : {
   "players" : [
     {
@@ -45,9 +46,11 @@ No parameters
     }
   ]
 }
+```
 
 #### Response
 
+```json
 "game" : {
   "id" : 123,
   "players" : [
@@ -61,10 +64,10 @@ No parameters
       }
     ]
  }
+```
 
 
-
-### `/game`
+### GET `/game`
 
 #### Request
 
@@ -74,4 +77,22 @@ No parameters
 
 #### Response
 
-_TODO: add JSON description of a game including its history_
+```json
+"game" : {
+  "id" : 123,
+  "players" : [
+     {
+        "id" : 0,
+        "name" : "Example player 1"
+      }, 
+      {
+        "id" : 1,
+        "name" : "Example player 2"
+      }
+    ],
+   "game start message" : "<see Player API>",
+   "turns" : [
+      "<see Player API>"
+   ]
+ }
+```
