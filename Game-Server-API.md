@@ -6,9 +6,9 @@ The game server implements a REST API as described in the following.
 
 | Element | Type | Description |
 |---|---|---|
-| `playerId` | `int` | The player id |
+| `playerId` | `int` | The player ID|
 | `name` | `string` | The name of the player |
-| `url` | `string` | The url of the player's web service |
+| `url` | `string` | The URL of the player's web service |
 
 ### Game
 
@@ -16,7 +16,7 @@ The game and its state is serialized in a JSON object.
 
 | Element | Type | Description |
 |---|---|---|
-| `gameId` | `int` | the game id|
+| `gameId` | `int` | The game ID|
 | `players` | `array` | The list of players |
 | `initialBoard` | `object` | A representation of the board |
 | `maxTurnTime` | `int` | Maximum amount of time the server is waiting for a response for a turn request (in ms). |
@@ -31,6 +31,15 @@ The game and its state is serialized in a JSON object.
 Creates a new player.
 
 #### Request
+
+| Element | Type | Description |
+|---|---|---|
+| `playerId` | `int` | The player ID (optionally) |
+| `name` | `string` | The list of players |
+| `url` | `string` | A representation of the board |
+
+If a `playerId` is provided, the server checks whether it is not already in use. If no `playerId` is provided, the server assigns a player id.
+
 ```json
 {
   "name" : "Example player 1",
@@ -38,10 +47,16 @@ Creates a new player.
 }
 ```
 
+| Element | Type | Description |
+|---|---|---|
+| `playerId` | `int` | the player ID (optionally) |
+
 #### Response
 
 ```json
+{
   "playerId" : 123
+}
 ```
 
 ### DELETE `/player`
@@ -72,12 +87,12 @@ No parameters
 
 | Element | Type | Description |
 |---|---|---|
-| `token` | `string` | authentication token (optional) |
-| `games` | `array` | list of games (without initial board and turns, without player urls) |
+| `token` | `string` | Authentication token (optional) |
+| `games` | `array` | List of games (without initial board and turns, without player urls) |
 
 The player urls are secrets and must not be provided by default. The initial board and turns are not provided for scalability reasons by default.
 
-In order to retrieve the whole game object including confidential information an authentification token must be provided.
+In order to retrieve the whole game object including confidential information, an authentification token must be provided.
 
 ```json
 {
@@ -108,10 +123,10 @@ Creates a new game (which requires authentication via a token).
 
 | Element | Type | Description |
 |---|---|---|
-| `token` | `string` | authentication token |
-| `game` | `object` | game object |
+| `token` | `string` | Authentication token |
+| `game` | `object` | Game object |
 
-*Note*: Since the set of players might be updated between games (although this is discouraged), we explicity use player names and urls here (instead of player ids only)
+*Note*: Since the set of players might be updated between games (although this is discouraged), we explicity use player names and urls here (instead of player IDs only)
 
 ```json
 {
@@ -150,7 +165,7 @@ Creates a new game (which requires authentication via a token).
 
 | Element | Type | Description |
 |---|---|---|
-| `game` | `object` | game object including game ids and player ids |
+| `game` | `object` | Game object including game IDs and player IDs |
 
 ```json
 {
@@ -183,7 +198,7 @@ Creates a new game (which requires authentication via a token).
 
 | Parameter | Type | Description |
 |---|---|---|
-| `token`| `string` | authentication token (optional) |
+| `token`| `string` | Authentication token (optional) |
 | `game` | `object` | The game object |
 
 In order to retrieve the whole game object including confidential information an authentification token must be provided.
@@ -223,7 +238,7 @@ In order to retrieve the whole game object including confidential information an
 
 | Parameter | Type | Description |
 |---|---|---|
-| `token`  | hex   | authentication token |
+| `token`  | hex   | Authentication token |
 | `gameId` | `int` | The ID of the game.  |
 
 #### Response
