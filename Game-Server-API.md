@@ -24,7 +24,7 @@ No parameters
           "name" : "Example player 2"
         }
       ],
-     "winner" : 0
+     "winningPlayer" : 0
     }
   ]
 }
