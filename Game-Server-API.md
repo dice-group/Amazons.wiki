@@ -1,34 +1,31 @@
 The game server implements a REST API as described in the following.
 
-### `/overview`
+### `/games`
 
 
 #### Request
 
 No parameters
-_TODO: Add query parameters to filter the list of games_
 
 #### Response
 
 ```json
 {
-  "overview" : {
-    "games" : [
-      {
-        "id" : 999,
-        "players" : [
-          {
-            "id" : 0,
-            "name" : "Example player 1"
-          }, 
-          {
-            "id" : 1,
-            "name" : "Example player 2"
-          }
-        ]
-      }
-    ]
-  }
+  "games" : [
+    {
+      "id" : 999,
+      "players" : [
+        {
+          "id" : 0,
+          "name" : "Example player 1"
+        }, 
+        {
+          "id" : 1,
+          "name" : "Example player 2"
+        }
+      ]
+    }
+  ]
 }
 ```
 
