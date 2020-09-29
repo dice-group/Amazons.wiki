@@ -25,8 +25,47 @@ The game and its state is serialized in a JSON object.
 
 TODO: define winningPlayer in more detail
 
+## Management of Players
+
+TODO: Define function GET `/players`?
+
+### POST `/player`
+
+Creates a new player.
+
+#### Request
+```json
+{
+  "name" : "Example player 1",
+  "url"  : "https://www.example.com/v1/player?token=034128a523e3c10e678dd88ec33bdf5c"
+}
+```
+
+#### Response
+
+```json
+  "playerId" : 123
+```
+
+### DELETE `/player`
+
+Deletes a player.
+
+#### Request
+
+| Element | Type | Description |
+|---|---|---|
+| `playerId` | `int` | the player id|
+
+#### Response
+
+HTTP status 200 is sufficient.
+
+## Management of Games
+
 ### GET `/games`
 
+Gives an overview of the games present on the game server.
 
 #### Request
 
@@ -36,7 +75,12 @@ No parameters
 
 | Element | Type | Description |
 |---|---|---|
+| `token` | `string` | authentication token (optional) |
 | `games` | `array` | list of games (without initial board and turns, without player urls) |
+
+The player urls are secrets and must not be provided by default. The initial board and turns are not provided for scalability reasons by default.
+
+In order to retrieve the whole game object including confidential information an authentification token must be provided.
 
 ```json
 {
@@ -61,7 +105,16 @@ No parameters
 
 ### POST `/game`
 
+Creates a new game (which requires authentication via a token).
+
 #### Request
+
+| Element | Type | Description |
+|---|---|---|
+| `token` | `string` | authentication token |
+| `game` | `object` | game object |
+
+TODO: better use player ids here?
 
 ```json
 {
@@ -77,9 +130,8 @@ No parameters
         "ulrl" : "https://www.example.com/v1/player?token=1d3b19db2e913abc003b7bd7e27fd9e7"
       }
     ],
-  "configuration" : {
-     "maxTurnTime" : 60000,
-     "board" : {
+    "maxTurnTime" : 60000,
+    "board" : {
       "gameSizeRows" : 6,
       "gameSizeColumns" : 6,
       "squares" : [
@@ -90,13 +142,16 @@ No parameters
         [ -1, -1, -1, -1, -1, -1],
         [ -1, -1,  1, -1, -1, -1],
       ]
-    }
   }
 }
 
 ```
 
 #### Response
+
+| Element | Type | Description |
+|---|---|---|
+| `game` | `object` | game object including game ids and player ids |
 
 ```json
 {
@@ -127,6 +182,13 @@ No parameters
 
 #### Response
 
+| Parameter | Type | Description |
+|---|---|---|
+| `token`| `string` | authentication token (optional) |
+| `game` | `object` | The game object |
+
+In order to retrieve the whole game object including confidential information an authentification token must be provided.
+
 ```json
 {
   "game" : {
@@ -141,10 +203,18 @@ No parameters
         "name" : "Example player 2"
       }
     ],
-    "game start message" : "<see Player API>",
-    "turns" : [
-      "<see Player API>"
-    ]
+    "maxTurnTime" : 60000,
+    "board" : {
+      "gameSizeRows" : 6,
+      "gameSizeColumns" : 6,
+      "squares" : [
+        [ -1, -1, -1,  0, -1, -1],
+        [ -1, -1, -1, -1, -1, -1],
+        [  0, -1, -1, -1, -1, -1],
+        [ -1, -1, -1, -1, -1,  1],
+        [ -1, -1, -1, -1, -1, -1],
+        [ -1, -1,  1, -1, -1, -1],
+      ]
   }
 }
 ```
