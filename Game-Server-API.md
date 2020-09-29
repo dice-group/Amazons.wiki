@@ -6,9 +6,9 @@ The game server implements a REST API as described in the following.
 
 | Element | Type | Description |
 |---|---|---|
-| `playerId` | int | The player id (optional) |
-| `name` | string | The name of the player |
-| `url` | string | The url of the player's web service |
+| `playerId` | `int` | The player id (optional) |
+| `name` | `string` | The name of the player |
+| `url` | `string` | The url of the player's web service |
 
 ### Game
 
@@ -16,11 +16,12 @@ The game and its state is serialized in a JSON object.
 
 | Element | Type | Description |
 |---|---|---|
-| `gameId` | int | the game id|
+| `gameId` | `int` | the game id|
 | `players` | `array` | The list of players |
-| `start message` | start message | The start message including the configuration |
+| `initialBoard` | `object` | A representation of the board |
+| `maxTurnTime` | `int` | Maximum amount of time the server is waiting for a response for a turn request (in ms). |
 | `turns` | `array` | The history of turns |
-| `winningPlayer` | int | The current status of the game |
+| `winningPlayer` | `int` | The current status of the game |
 
 TODO: define winningPlayer in more detail
 
@@ -32,6 +33,10 @@ TODO: define winningPlayer in more detail
 No parameters
 
 #### Response
+
+| Element | Type | Description |
+|---|---|---|
+| `games` | `array` | list of games (without initial board and turns, without player urls) |
 
 ```json
 {
