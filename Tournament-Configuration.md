@@ -1,6 +1,8 @@
+```json
 {
   "players": [
   ]
   "configuration": [
   ]
 }
+```
