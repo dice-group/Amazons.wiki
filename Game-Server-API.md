@@ -23,7 +23,8 @@ No parameters
           "id" : 1,
           "name" : "Example player 2"
         }
-      ]
+      ],
+     "winner" : 0
     }
   ]
 }
