@@ -47,7 +47,21 @@ No parameters
         "name" : "Example player 2",
         "ulrl" : "https://www.example.com/v1/player?token=1d3b19db2e913abc003b7bd7e27fd9e7"
       }
-    ]
+    ],
+  "configuration" : {
+     "maxTurnTime" : 60000,
+     "board" : {
+      "gameSizeRows" : 6,
+      "gameSizeColumns" : 6,
+      "squares" : [
+        [ -1, -1, -1,  0, -1, -1],
+        [ -1, -1, -1, -1, -1, -1],
+        [  0, -1, -1, -1, -1, -1],
+        [ -1, -1, -1, -1, -1,  1],
+        [ -1, -1, -1, -1, -1, -1],
+        [ -1, -1,  1, -1, -1, -1],
+      ]
+    }
   }
 }
 
