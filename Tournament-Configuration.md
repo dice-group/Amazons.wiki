@@ -1,7 +1,7 @@
 ```json
 {
   "players": [
-  ]
+  ],
   "configuration": [
   ]
 }
