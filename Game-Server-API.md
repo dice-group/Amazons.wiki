@@ -34,27 +34,32 @@ No parameters
 #### Request
 
 ```json
-"game" : {
-  "players" : [
-    {
-      "name" : "Example player 1",
-      "url"  : "https://www.example.com/v1/player?token=034128a523e3c10e678dd88ec33bdf5c"
-    }, 
-    {
-      "name" : "Example player 2",
-      "ulrl" : "https://www.example.com/v1/player?token=1d3b19db2e913abc003b7bd7e27fd9e7"
-    }
-  ]
+{
+  "token": "845e0a274f643de548a2202954172324",
+  "game" : {
+    "players" : [
+      {
+        "name" : "Example player 1",
+        "url"  : "https://www.example.com/v1/player?token=034128a523e3c10e678dd88ec33bdf5c"
+      }, 
+      {
+        "name" : "Example player 2",
+        "ulrl" : "https://www.example.com/v1/player?token=1d3b19db2e913abc003b7bd7e27fd9e7"
+      }
+    ]
+  }
 }
+
 ```
 
 #### Response
 
 ```json
-"game" : {
-  "id" : 123,
-  "players" : [
-     {
+{
+  "game" : {
+    "id" : 123,
+    "players" : [
+      {
         "id" : 0,
         "name" : "Example player 1"
       }, 
@@ -63,7 +68,8 @@ No parameters
         "name" : "Example player 2"
       }
     ]
- }
+  }
+}
 ```
 
 
@@ -78,10 +84,11 @@ No parameters
 #### Response
 
 ```json
-"game" : {
-  "id" : 123,
-  "players" : [
-     {
+{
+  "game" : {
+    "id" : 123,
+    "players" : [
+      {
         "id" : 0,
         "name" : "Example player 1"
       }, 
@@ -90,9 +97,10 @@ No parameters
         "name" : "Example player 2"
       }
     ],
-   "game start message" : "<see Player API>",
-   "turns" : [
+    "game start message" : "<see Player API>",
+    "turns" : [
       "<see Player API>"
-   ]
- }
+    ]
+  }
+}
 ```
