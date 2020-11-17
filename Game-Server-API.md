@@ -1,4 +1,4 @@
-The game server implements a REST API implementing the HTTP/1.1 protocol as described in the following.
+The game server implements a REST API implementing the HTTP/1.1 protocol as described in the following. In order to secure the game server and allow only  certain clients to manipulate its state, an authentication token needs to be passed to the game server, e.g., via command line when started.
 
 ### General Objects
 
@@ -21,24 +21,28 @@ The game and its state is serialized in a JSON object.
 | `initialBoard`  | `object` | A representation of the initial board. |
 | `maxTurnTime`   | `int`    | Maximum amount of time the server is waiting for a response for a turn request (in ms). |
 | `turns`         | `array`  | The history of turns. |
-| `winningPlayer` | `int`    | ID of the player that won the game. |
+| `winningPlayer` | `int`    | ID of the player that won the game. This element is missing for games in progress. |
 | `status`        | `str`    | Status message which might be used to report the status/errors of a game (optional). |
 
 ## Management of Players
 
-### POST `/player`
+### POST `/players/<playerId>?token=<token>`
 
 Creates a new player.
+
+### Parameters
+
+| Element    | Type     | Description |
+|------------|----------|-------------|
+| `playerId` | `int`    | The player ID. |
+| `token`    | `string` | Authentication token. |
 
 #### Request
 
 | Element    | Type     | Description |
 |------------|----------|-------------|
-| `playerId` | `int`    | The player ID (optional). |
 | `name`     | `string` | The name of the player. |
 | `url`      | `string` | The url of the player. |
-
-If a `playerId` is provided, the server checks whether it is not already in use. If no `playerId` is provided, the server assigns a player id.
 
 ```json
 {
@@ -47,52 +51,45 @@ If a `playerId` is provided, the server checks whether it is not already in use.
 }
 ```
 
-| Element    | Type  | Description |
-|------------|-------|-------------|
-| `playerId` | `int` | The player ID (optional). |
-
 #### Response
 
-```json
-{
-  "playerId" : 123
-}
-```
+HTTP status code 200 on success. If the `playerId` is already in use, status code 400.
 
-### DELETE `/player`
+
+### DELETE `/players/<playerId>?token=<token>`
 
 Deletes a player.
 
-#### Request
+### Parameters
 
-| Element    | Type  | Description |
-|------------|-------|-------------|
-| `playerId` | `int` | The player ID. |
+| Element    | Type     | Description |
+|------------|----------|-------------|
+| `playerId` | `int`    | The player ID. |
+| `token`    | `string` | Authentication token. |
 
 #### Response
 
-HTTP status 200.
+HTTP status code 200 on success. If the `playerId` does not exist, status code 400.
 
 ## Management of Games
 
-### GET `/games`
+### GET `/games/?token=<token>`
 
 Gives an overview of the games present on the game server.
 
-#### Request
+#### Parameters
 
-No parameters
+| Element | Type     | Description |
+|---------|----------|-------------|
+| `token` | `string` | Authentication token (optional). |
 
 #### Response
 
 | Element | Type     | Description |
 |---------|----------|-------------|
-| `token` | `string` | Authentication token (optional). |
 | `games` | `array`  | List of games (without initial board and turns, without player urls). |
 
-The player urls are secrets and must not be provided by default. The initial board and turns are not provided for scalability reasons by default.
-
-In order to retrieve the whole game object including confidential information, an authentification token must be provided.
+The player urls are secrets and must not be provided by default. The initial board and turns are not provided for scalability reasons by default. In order to retrieve the whole game object including confidential information, an authentification token must be provided.
 
 ```json
 {
@@ -115,15 +112,21 @@ In order to retrieve the whole game object including confidential information, a
 }
 ```
 
-### POST `/game`
+### POST `/games/<gameId>?token=<token>`
 
-Creates a new game (which requires authentication via a token).
+Creates a new game.
+
+### Parameters
+
+| Element | Type     | Description |
+|---------|----------|-------------|
+| `token` | `string` | Authentication token. |
+
 
 #### Request
 
 | Element | Type     | Description |
 |---------|----------|-------------|
-| `token` | `string` | Authentication token. |
 | `game`  | `object` | Game object. |
 
 *Note*: Since the set of players might be updated between games (although this is discouraged), we explicity use player names and urls here (instead of player IDs only)
@@ -190,19 +193,19 @@ Creates a new game (which requires authentication via a token).
 ```
 
 
-### GET `/game`
+### GET `/games/<gameId>?token=<token>`
 
-#### Request
+#### Parameters
 
 | Element  | Type  | Description |
 |----------|-------|-------------|
 | `gameId` | `int` | The ID of the game. |
+| `token`  | `string` | Authentication token (optional). |
 
 #### Response
 
 | Element | Type     | Description |
 |---------|----------|-------------|
-| `token` | `string` | Authentication token (optional). |
 | `game`  | `object` | The game object. |
 
 In order to retrieve the whole game object including confidential information an authentification token must be provided.
@@ -241,13 +244,15 @@ In order to retrieve the whole game object including confidential information an
 }
 ```
 
-### DELETE `/game`
-#### Request
+### DELETE `/games/<gameId>?token=<token>`
 
-| Element  | Type  | Description |
-|----------|-------|-------------|
-| `token`  | hex   | Authentication token. |
-| `gameId` | `int` | The ID of the game.  |
+#### Parameters
+
+| Element  | Type     | Description |
+|----------|----------|-------------|
+| `gameId` | `int`    | The ID of the game.  |
+| `token`  | `string` | Authentication token. |
 
 #### Response
-HTTP status 200.
+
+HTTP status code 200 if game exists; otherwise, code 400.
