@@ -22,6 +22,8 @@ The player is expected to be a web service. The server will communicate via HTTP
 5. The server checks whether the next player can make a valid move. If that is the case, jump back to 3.
 6. The server sends an [end message](#End-Message) to both players.
 
+The player has to implement the HTTP/1.1 protocol and JSON messages are to be encoded in UTF-8 without BOM.
+
 # Messages
 
 This part contains details about the messages sent by the server. These messages comprise a request and a response. All messages are sent to the same URL. Hence, the receiving server has to differentiate them based on their content.
@@ -112,13 +114,13 @@ The server will send an initial message to all participating players.
 
 The response informs the player's web service about the game and its specification.
 
-| Element | Type | Description |
-|---|---|---|
+| Element       | Type     | Description |
+|---------------|----------|-------------|
 | `messageType` | `string` | Represents the type of the message and is always `start` for a start message. |
-| `gameId` | `int` | ID of the game used to keep track of different games played simultaneously. |
-| `playerId` | `int` | The ID of the player within the game. Players will start within the order of their IDs. |
-| `maxTurnTime` | `long` | Maximum amount of time the server is waiting for a response for a turn request (in ms). |
-| `board` | `object` | A representation of the board as described above. |
+| `gameId`      | `int`    | ID of the game used to keep track of different games played simultaneously. |
+| `playerId`    | `int`    | The ID of the player within the game. Players will start within the order of their IDs. |
+| `maxTurnTime` | `long`   | Maximum amount of time the server is waiting for a response for a turn request (in ms). |
+| `board`       | `object` | A representation of the board as described above. |
 
 JSON string for an example message:
 ```json
@@ -148,27 +150,22 @@ JSON string for an example message:
 
 ### Response
 
-HTTP status 200 is sufficient. It is optional to submit a player name. The JSON of such a response would look like the following.
-```json
-{
-  "name" : "Super Amazon Player"
-}
-```
+HTTP status 200.
 
 ## Turn Message
 
 The turn message informs the player about the current state of the game and asks it for its next turn. It should be noted that this message has to be answered within the maximum amount of time defined in the start message.
 
-### Response
+### Request
 
-| Element | Type | Description |
-|---|---|---|
+| Element       | Type     | Description |
+|---------------|----------|-------------|
 | `messageType` | `string` | Represents the type of the message and is always `turn` for a turn message.|
-| `gameId` | `int` | ID of the game used to keep track of different games played simultaneously. |
-| `turnId` | `int` | ID of the turn (starting with `0`). |
-| `playerId` | `int` | The ID of the player within the game. Players will start within the order of their IDs. |
-| `board` | `object` | A representation of the board as described above. |
-| `enemyTurn` | `object` | The last turn the other player made. |
+| `gameId`      | `int`    | ID of the game used to keep track of different games played simultaneously. |
+| `turnId`      | `int`    | ID of the turn (starting with `0`). |
+| `playerId`    | `int`    | The ID of the player within the game (`0` or `1`). Players will start within the order of their IDs. |
+| `board`       | `object` | A representation of the board as described above. |
+| `enemyTurn`   | `object` | The last turn the other player made. This element is missing for the first turn message of a game. |
 
 ```json
 {
@@ -242,14 +239,14 @@ The end message informs the player about the end of a game
 
 ### Request
 
-| Element | Type | Description |
-|---|---|---|
-| `messageType` | `string` | Represents the type of the message and is always `end` for an end message. |
-| `gameId` | `int` | ID of the game used to keep track of different games played simultaneously. |
-| `turnId` | `int` | ID of the turn (starting with `0`). |
-| `playerId` | `int` | The ID of the player within the game. Players will start within the order of their IDs. |
-| `winningPlayer` | `int` | ID of the player that won the game. |
+| Element         | Type     | Description |
+|-----------------|----------|-------------|
+| `messageType`   | `string` | Represents the type of the message and is always `end` for an end message. |
+| `gameId`        | `int`    | ID of the game used to keep track of different games played simultaneously. |
+| `turnId`        | `int`    | ID of the turn (starting with `0`). |
+| `playerId`      | `int`    | The ID of the player within the game (`0` or `1`). Players will start within the order of their IDs. |
+| `winningPlayer` | `int`    | ID of the player that won the game. |
 
 ### Response
 
-A simple HTTP 200 is sufficient.
+HTTP status 200.
