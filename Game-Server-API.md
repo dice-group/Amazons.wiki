@@ -1,4 +1,4 @@
-The game server implements a REST API based on the HTTP/1.1 protocol. In order to secure the game server and allow only certain clients to manipulate its state, an authentication token needs to be passed to the game server, e.g., via command line when started. If an invalid token is passed to a function, an HTTP status code 401 (Unauthorized) is to be returned.
+The game server implements a REST API based on the HTTP/1.1 protocol over TLS (HTTPS). In order to secure the game server and allow only certain clients to manipulate its state, an authentication token needs to be passed to the game server, e.g., via command line when started. If an invalid token is passed to a function, an HTTP status code 401 (Unauthorized) is to be returned.
 
 ### General Objects
 
