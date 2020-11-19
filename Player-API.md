@@ -11,7 +11,7 @@ This page describes the API a player web service should implement to be able to 
 
 # Overview
 
-The player is expected to be a web service. The server will communicate via HTTP POST requests with the player services that take part in a game. The workflow of a game works as follows:
+The player is expected to be a web service. The server will communicate via HTTPS POST requests with the player services that take part in a game. The workflow of a game works as follows:
 
 1. The user defines a game on the server including 
    * The URLs of both player services
@@ -22,7 +22,7 @@ The player is expected to be a web service. The server will communicate via HTTP
 5. The server checks whether the next player can make a valid move. If that is the case, jump back to 3.
 6. The server sends an [end message](#End-Message) to both players.
 
-The player has to implement the HTTP/1.1 protocol and JSON messages are to be encoded in UTF-8 without BOM.
+The player has to implement the HTTP/1.1 protocol over TLS (HTTPS) and JSON messages are to be encoded in UTF-8 without BOM.
 
 # Messages
 
