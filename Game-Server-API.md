@@ -132,18 +132,17 @@ Creates a new game.
 
 ```json
 {
-  "token": "845e0a274f643de548a2202954172324",
   "game" : {
     "players" : [
       {
-        "id" : 0,
+        "playerId" : 0,
         "name" : "Example player 1",
         "url"  : "https://www.example.com/v1/player?token=034128a523e3c10e678dd88ec33bdf5c"
       }, 
       {
-        "id" : 1,
+        "playerId" : 1,
         "name" : "Example player 2",
-        "ulrl" : "https://www.example.com/v1/player?token=1d3b19db2e913abc003b7bd7e27fd9e7"
+        "url" : "https://www.example.com/v1/player?token=1d3b19db2e913abc003b7bd7e27fd9e7"
       }
     ],
     "maxTurnTime" : 60000,
@@ -160,9 +159,10 @@ Creates a new game.
         [  0, -1, -1, -1, -1, -1, -1, -1, -1,  0],
         [ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
         [ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
-        [ -1, -1, -1,  0, -1, -1,  0, -1, -1, -1],
+        [ -1, -1, -1,  0, -1, -1,  0, -1, -1, -1]
       ]
-   }
+    }
+  }
 }
 
 ```
@@ -217,8 +217,9 @@ In order to retrieve the whole game object including confidential information an
         [  0, -1, -1, -1, -1, -1, -1, -1, -1,  0],
         [ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
         [ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
-        [ -1, -1, -1,  0, -1, -1,  0, -1, -1, -1],
+        [ -1, -1, -1,  0, -1, -1,  0, -1, -1, -1]
       ]
+    }
   }
 }
 ```
