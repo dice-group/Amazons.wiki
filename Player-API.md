@@ -245,7 +245,7 @@ The end message informs the player about the end of a game
 | `gameId`        | `int`    | ID of the game used to keep track of different games played simultaneously. |
 | `turnId`        | `int`    | ID of the turn (starting with `0`). |
 | `playerId`      | `int`    | The ID of the player within the game (`0` or `1`). Players will start within the order of their IDs. |
-| `winningPlayer` | `int`    | ID of the player that won the game. |
+| `winningPlayer` | `int`    | ID of the player that won the game. This element is missing if a running game is aborted.|
 
 ### Response
 
