@@ -19,7 +19,7 @@ The game and its state is serialized in a JSON object.
 | `gameId`        | `int`    | The game ID. |
 | `players`       | `array`  | The list of players (the players start in the order of this list). |
 | `initialBoard`  | `object` | A representation of the initial board. |
-| `maxTurnTime`   | `int`    | Maximum amount of time the server is waiting for a response for a turn request (in ms). |
+| `maxTurnTime`   | `long`    | Maximum amount of time the server is waiting for a response for a turn request (in ms). |
 | `turns`         | `array`  | The history of turns. |
 | `winningPlayer` | `int`    | ID of the player that won the game. This element is missing for games in progress. |
 | `status`        | `str`    | Status message which might be used to report the status/errors of a game (optional). |
