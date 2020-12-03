@@ -146,7 +146,7 @@ Creates a new game.
       }
     ],
     "maxTurnTime" : 60000,
-    "board" : {
+    "initialBoard" : {
       "gameSizeRows" : 10,
       "gameSizeColumns" : 10,
       "squares" : [
@@ -204,7 +204,7 @@ In order to retrieve the whole game object including confidential information an
       }
     ],
     "maxTurnTime" : 60000,
-    "board" : {
+    "initialBoard" : {
       "gameSizeRows" : 10,
       "gameSizeColumns" : 10,
       "squares" : [
