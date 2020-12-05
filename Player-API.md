@@ -43,7 +43,7 @@ The game board and its state is serialized in a JSON object.
 | `squares` | `array` | A 2-dimensional array of int values representing the status of the board. |
 
 ```json
-"board" : {
+{
   "gameSizeRows" : 10,
   "gameSizeColumns" : 10,
   "squares" : [
