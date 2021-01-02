@@ -69,7 +69,7 @@ Deletes a player.
 
 #### Response
 
-HTTP status code 200 on success. If the `playerId` does not exist, status code 400.
+HTTP status code 200 on success. If the `playerId` does not exist or the player still plays a game, status code 400.
 
 ## Management of Games
 
