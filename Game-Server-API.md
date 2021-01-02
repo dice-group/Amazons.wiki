@@ -106,6 +106,7 @@ The player URLs are secrets and must not be provided by default. The initial boa
           "name" : "Example player 2"
         }
       ],
+     "maxTurnTime" : 60000,
      "winningPlayer" : 0
     }
   ]
